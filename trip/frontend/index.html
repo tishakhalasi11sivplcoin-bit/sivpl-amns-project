@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Trip Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+    (function(){
+      try {
+        var u = new URLSearchParams(location.search).get('dash');
+        if (u) localStorage.setItem('sivpl.dashboardUrl', decodeURIComponent(u));
+      } catch(e){}
+      window.__backToDashboard = function(e){
+        if (e && e.preventDefault) e.preventDefault();
+        var url = '';
+        try { url = localStorage.getItem('sivpl.dashboardUrl') || ''; } catch(e2){}
+        if (url) { window.location.href = url; return; }
+        window.close();
+        setTimeout(function(){
+          if (!window.closed) alert('Dashboard ka link save nahi hai. Master Dashboard ke card se hi tracker open karo — tab back-link kaam karega.');
+        }, 200);
+      };
+    })();
+  </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

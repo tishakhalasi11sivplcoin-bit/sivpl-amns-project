@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIVPL-AMNS Trackers</title>
+
+    <!-- <script>
+    (function(){
+      try {
+        var u = new URLSearchParams(location.search).get('dash');
+        if (u) localStorage.setItem('sivpl.dashboardUrl', decodeURIComponent(u));
+      } catch(e){}
+      window.__backToDashboard = function(e){
+        if (e && e.preventDefault) e.preventDefault();
+        var url = '';
+        try { url = localStorage.getItem('sivpl.dashboardUrl') || ''; } catch(e2){}
+        if (url) { window.location.href = url; return; }
+        window.close();
+        setTimeout(function(){
+          if (!window.closed) alert('Dashboard ka link save nahi hai. Master Dashboard ke card se hi tracker open karo — tab back-link kaam karega.');
+        }, 200);
+      };
+    })();
+  </script> -->
+<script>
+(function () {
+  window.__backToDashboard = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+
+    var url = "";
+    try {
+      url = localStorage.getItem("sivpl.dashboardUrl") || "";
+    } catch (e) {}
+
+    if (url) {
+      window.location.href = url;
+      return;
+    }
+
+    window.location.href = "http://localhost:5173";
+  };
+})();
+</script>
+
+  </head>
+  <body class="bg-slate-50">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
